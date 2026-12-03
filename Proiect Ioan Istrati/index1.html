@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="ro" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TermoScan MD — Audit Termic Inteligent & Eficiență Energetică în Moldova</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        emeraldDeep: {
+                            950: '#072420',
+                            900: '#0f3d36',
+                            800: '#134e4a',
+                            700: '#115e59',
+                            600: '#0d9488',
+                            100: '#ccfbf1',
+                            50: '#f0fdfa',
+                        },
+                        thermal: {
+                            hot: '#ef4444',
+                            warm: '#f97316',
+                            amber: '#f59e0b',
+                            cool: '#06b6d4',
+                            cold: '#3b82f6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for thermal gradients, sliders, and subtle animations */
+        .thermal-gradient-bg {
+            background: linear-gradient(135deg, #072420 0%, #0f3d36 55%, #164e47 100%);
+        }
+        .thermal-spectrum-bar {
+            background: linear-gradient(90deg, #1d4ed8 0%, #06b6d4 28%, #10b981 50%, #f59e0b 75%, #ef4444 100%);
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 999px;
+            background: #e2e8f0;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #0f3d36;
+            border: 3px solid #f97316;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.85); opacity: 0.9; }
+            70% { transform: scale(1.45); opacity: 0; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+        .hotspot-pulse::before {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 9999px;
+            background: inherit;
+            animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-orange-500 selection:text-white">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl thermal-gradient-bg flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="scan-line" class="w-5 h-5 text-orange-400"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-emeraldDeep-900">TermoScan <span class="text-orange-500">MD</span></span>
+                        <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 -mt-1">Audit Termic &amp; IoT</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+                    <a href="#problema" class="hover:text-emeraldDeep-800 transition-colors">Problema Națională</a>
+                    <a href="#solutia" class="hover:text-emeraldDeep-800 transition-colors">Concept &amp; Hartă FLIR</a>
+                    <a href="#simulator" class="hover:text-orange-600 font-semibold text-emeraldDeep-900 transition-colors flex items-center gap-1">
+                        <i data-lucide="calculator" class="w-4 h-4 text-orange-500"></i> Simulator ROI
+                    </a>
+                    <a href="#finante" class="hover:text-emeraldDeep-800 transition-colors font-semibold text-emeraldDeep-800">Finanțe &amp; Facturi</a>
+                    <a href="#pachete" class="hover:text-emeraldDeep-800 transition-colors">Pachete &amp; Prețuri</a>
+                    <a href="#canvas" class="hover:text-emeraldDeep-800 transition-colors">Business Canvas</a>
+                    <a href="#pitch" class="hover:text-emeraldDeep-800 transition-colors">Pitch 3 Min</a>
+                </nav>
+
+                <!-- Action CTA -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <button onclick="openBookingModal('Casă Individuală (2,800 MDL)')" class="bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all flex items-center gap-2">
+                        <span>Solicită Scanare</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-orange-400"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100" aria-label="Meniu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#problema" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Problema Națională</a>
+            <a href="#solutia" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Fizio-concept &amp; Hartă FLIR</a>
+            <a href="#simulator" class="block px-3 py-2 rounded-lg text-sm font-semibold text-orange-600 bg-orange-50/70">Simulator ROI &amp; Grant Casa Verde</a>
+            <a href="#finante" class="block px-3 py-2 rounded-lg text-sm font-semibold text-emeraldDeep-900 bg-emeraldDeep-50/70">Cheltuieli Locatar, Venituri &amp; Costuri Firmă</a>
+            <a href="#pachete" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Pachete de Prețuri (MDL)</a>
+            <a href="#canvas" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Business Model Canvas</a>
+            <a href="#pitch" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Structură Pitch (3 Min)</a>
+            <div class="pt-2">
+                <button onclick="openBookingModal('Casă Individuală (2,800 MDL)')" class="w-full bg-emeraldDeep-900 text-white text-sm font-semibold py-3 rounded-xl">
+                    Solicită Audit Termic
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section class="relative overflow-hidden thermal-gradient-bg text-white py-16 sm:py-24 lg:py-28">
+        <!-- Decorative thermal glow orbs -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-32 -left-24 w-96 h-96 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-medium text-emerald-100">
+                        <span class="w-2 h-2 rounded-full bg-orange-400 animate-ping"></span>
+                        <span>Eficiență Energetică în Republica Moldova • Tehnologie FLIR, Drone &amp; IoT</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.12] tracking-tight">
+                        TermoScan <span class="text-orange-400">MD</span> — Audit Termic Inteligent &amp; Eficiență Energetică în Moldova
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-emerald-100/90 max-w-2xl leading-relaxed">
+                        Identificăm exact pe unde pierzi căldura folosind camere termice portabile <strong class="text-white">FLIR/Testo</strong>, drone aeriene și senzori <strong class="text-white">IoT</strong>, pentru facturi mai mici cu până la <span class="inline-block bg-orange-500/25 border border-orange-400/40 text-orange-300 font-bold px-2 py-0.5 rounded-md">30%</span>.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                        <a href="#simulator" class="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-4 rounded-2xl shadow-lg shadow-orange-500/25 transition-all text-sm sm:text-base">
+                            <i data-lucide="calculator" class="w-5 h-5"></i>
+                            <span>Calculează Economiile (ROI)</span>
+                        </a>
+                        <a href="#pachete" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-6 py-4 rounded-2xl backdrop-blur-sm transition-all text-sm sm:text-base">
+                            <span>Vezi Pachetele de Audit</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Trust / Quick Highlights -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl">
+                        <div>
+                            <div class="font-display font-extrabold text-xl sm:text-2xl text-white">20–30%</div>
+                            <div class="text-xs text-emerald-200/80">Reducere garantată la factură</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-xl sm:text-2xl text-orange-400">FLIR + Dronă</div>
+                            <div class="text-xs text-emerald-200/80">Detecție precisă punți termice</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-xl sm:text-2xl text-cyan-300">1 Iarnă</div>
+                            <div class="text-xs text-emerald-200/80">Amortizare cost audit</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Visual Card: Live Thermal Preview Widget -->
+                <div class="lg:col-span-5">
+                    <div class="bg-emeraldDeep-950/80 border border-white/15 rounded-3xl p-5 sm:p-6 shadow-2xl backdrop-blur-md">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                                <span class="text-xs font-mono uppercase tracking-wider text-emerald-200">FLIR E8-XT • SCANARE LIVE</span>
+                            </div>
+                            <span class="text-xs font-mono bg-white/10 px-2.5 py-1 rounded-lg text-orange-300">ΔT: -18.4°C</span>
+                        </div>
+
+                        <!-- Stylized Thermal Building Scan SVG -->
+                        <div class="relative rounded-2xl overflow-hidden bg-slate-900 border border-white/10 p-4">
+                            <svg viewBox="0 0 360 220" class="w-full h-auto rounded-xl">
+                                <defs>
+                                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#0f172a"/>
+                                        <stop offset="100%" stop-color="#1e3a8a"/>
+                                    </linearGradient>
+                                    <linearGradient id="wallCold" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#1d4ed8"/>
+                                        <stop offset="50%" stop-color="#0891b2"/>
+                                        <stop offset="100%" stop-color="#0d9488"/>
+                                    </linearGradient>
+                                    <radialGradient id="heatLeak1" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#fef08a"/>
+                                        <stop offset="40%" stop-color="#f97316"/>
+                                        <stop offset="85%" stop-color="#ef4444" stop-opacity="0.85"/>
+                                        <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+                                    </radialGradient>
+                                </defs>
+                                <!-- Night cold background -->
+                                <rect width="360" height="220" fill="url(#skyGrad)"/>
+                                <!-- Ground -->
+                                <rect y="185" width="360" height="35" fill="#09152b"/>
+                                <!-- Building Silhouette -->
+                                <polygon points="60,85 180,30 300,85" fill="#1e40af" stroke="#38bdf8" stroke-width="1"/>
+                                <rect x="75" y="85" width="210" height="100" fill="url(#wallCold)" rx="4"/>
+                                <!-- Roof Thermal Bridge Leak -->
+                                <ellipse cx="180" cy="58" rx="65" ry="22" fill="url(#heatLeak1)"/>
+                                <!-- Windows with severe thermal loss -->
+                                <rect x="100" y="105" width="42" height="36" rx="3" fill="#ef4444"/>
+                                <rect x="104" y="109" width="34" height="28" rx="2" fill="#facc15"/>
+                                <rect x="218" y="105" width="42" height="36" rx="3" fill="#ef4444"/>
+                                <rect x="222" y="109" width="34" height="28" rx="2" fill="#facc15"/>
+                                <!-- Thermal bridge floor joint -->
+                                <rect x="75" y="148" width="210" height="9" fill="#f97316" opacity="0.85"/>
+                                <!-- Door leak -->
+                                <rect x="163" y="135" width="34" height="50" rx="2" fill="#ea580c"/>
+                                <!-- Crosshair target -->
+                                <circle cx="121" cy="123" r="14" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3 2"/>
+                                <text x="142" y="120" fill="#ffffff" font-size="10" font-family="monospace" font-weight="bold">+19.8°C PIERDERE</text>
+                            </svg>
+
+                            <!-- Spectrum Legend -->
+                            <div class="mt-3">
+                                <div class="h-2 w-full rounded-full thermal-spectrum-bar"></div>
+                                <div class="flex justify-between text-[10px] font-mono text-slate-300 mt-1">
+                                    <span>-5°C (Izolat)</span>
+                                    <span>+8°C (Mediu)</span>
+                                    <span class="text-orange-400 font-bold">+21°C (Punte Termică)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 flex items-center justify-between text-xs text-emerald-100/90 bg-white/5 p-3 rounded-xl">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="alert-triangle" class="w-4 h-4 text-orange-400 shrink-0"></i>
+                                <span>Pierdere critică detectată la tâmplărie și centura acoperișului</span>
+                            </div>
+                            <span class="font-bold text-orange-300 shrink-0 ml-2">-34% căldură</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. PROBLEMA NAȚIONALĂ (REPUBLICA MOLDOVA) ==================== -->
+    <section id="problema" class="py-16 sm:py-24 bg-white border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-orange-600 bg-orange-50 px-3 py-1 rounded-full mb-3">
+                    Contextul Energetic Național
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-emeraldDeep-950 tracking-tight">
+                    Problema în cifre: energia se pierde prin pereți
+                </h2>
+                <p class="mt-3 text-slate-600 text-base sm:text-lg">
+                    Fondul locativ vechi și neizolat din Republica Moldova generează facturi uriașe iarna și vulnerabilitate energetică la nivel național.
+                </p>
+            </div>
+
+            <!-- 4 Bold Metric Cards -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-slate-50 border border-slate-200/80 rounded-3xl p-6 sm:p-7 hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 rounded-2xl bg-emeraldDeep-100 text-emeraldDeep-800 flex items-center justify-center mb-5">
+                        <i data-lucide="home" class="w-6 h-6"></i>
+                    </div>
+                    <div class="font-display font-extrabold text-4xl sm:text-5xl text-emeraldDeep-900 mb-2">~40%</div>
+                    <p class="text-sm font-semibold text-slate-800 mb-1">Consum rezidențial</p>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Din toată energia consumată în Republica Moldova merge către sectorul rezidențial.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-orange-50/70 border border-orange-200/80 rounded-3xl p-6 sm:p-7 hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mb-5">
+                        <i data-lucide="flame" class="w-6 h-6"></i>
+                    </div>
+                    <div class="font-display font-extrabold text-4xl sm:text-5xl text-orange-600 mb-2">+50%</div>
+                    <p class="text-sm font-semibold text-slate-800 mb-1">Peste media UE</p>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Încălzirea clădirilor necesită cu ~50% mai multă energie decât media UE din cauza clădirilor neizolate.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-slate-50 border border-slate-200/80 rounded-3xl p-6 sm:p-7 hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center mb-5">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <div class="font-display font-extrabold text-4xl sm:text-5xl text-emeraldDeep-900 mb-2">&gt;70%</div>
+                    <p class="text-sm font-semibold text-slate-800 mb-1">Energie importată</p>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Peste 70% din energia electrică este importată, iar sursele regenerabile acoperă doar <strong class="text-emeraldDeep-800">~15%</strong>.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-emeraldDeep-900 text-white rounded-3xl p-6 sm:p-7 shadow-xl relative overflow-hidden">
+                    <div class="absolute -right-6 -bottom-6 w-28 h-28 bg-orange-500/20 rounded-full blur-xl"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center mb-5">
+                        <i data-lucide="trending-down" class="w-6 h-6"></i>
+                    </div>
+                    <div class="font-display font-extrabold text-4xl sm:text-5xl text-orange-400 mb-2">-30%</div>
+                    <p class="text-sm font-semibold text-white mb-1">Soluția TermoScan MD</p>
+                    <p class="text-sm text-emerald-100/90 leading-relaxed">
+                        Renovările direcționate prin audit exact reduc facturile la încălzire cu până la 30%.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Takeaway Banner -->
+            <div class="mt-8 bg-emeraldDeep-50 border border-emeraldDeep-200 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="w-11 h-11 rounded-full bg-orange-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <i data-lucide="thermometer" class="w-5 h-5"></i>
+                    </div>
+                    <p class="text-sm sm:text-base text-emeraldDeep-950 font-medium">
+                        <strong>Fiecare grad de căldură păstrat în casă = bani rămași în familie și mai puțină dependență energetică.</strong> Evită izolările făcute „după ureche” și investește doar acolo unde se pierde real căldura.
+                    </p>
+                </div>
+                <a href="#solutia" class="shrink-0 text-sm font-bold text-emeraldDeep-900 hover:text-orange-600 flex items-center gap-1.5">
+                    <span>Vezi cum funcționează</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. FIZIO-CONCEPTUL & HARTĂ INTERACTIVĂ FLIR ==================== -->
+    <section id="solutia" class="py-16 sm:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="max-w-3xl mb-14">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-emeraldDeep-700 bg-emeraldDeep-100 px-3 py-1 rounded-full mb-3">
+                    Fizio-Conceptul &amp; Propunerea de Valoare
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-emeraldDeep-950 tracking-tight">
+                    Ce este TermoScan MD?
+                </h2>
+                <p class="mt-4 text-slate-600 text-base sm:text-lg leading-relaxed">
+                    Un <strong>serviciu integrat de audit termic accesibil</strong>, combinat cu o <strong>platformă web interactivă</strong>. Utilizăm tehnică profesională de inspectare (<span class="text-emeraldDeep-900 font-semibold">camere termice portabile FLIR/Testo</span> și <span class="text-emeraldDeep-900 font-semibold">drone pentru înălțimi</span>) împreună cu <span class="text-emeraldDeep-900 font-semibold">senzori IoT</span> de temperatură și umiditate pentru a identifica punțile termice, scurgerile de aer prin tâmplărie/geamuri și zonele neizolate din blocuri, case particulare sau instituții publice (școli/grădinițe).
+                </p>
+            </div>
+
+            <!-- Hardware + Digital 3 Pillars Overview -->
+            <div class="grid md:grid-cols-3 gap-6 mb-16">
+                <!-- Pillar 1 -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:border-orange-300 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center mb-5">
+                        <i data-lucide="map-pin" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-emeraldDeep-950 mb-2">
+                        1. Hartă interactivă 3D/2D a clădirii
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Vizualizarea 3D/2D a suprafețelor cu pierderi termice în spectru de culoare (FLIR), pe înțelesul oricărui proprietar sau asociație de locatari (ACC/ASL).
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:border-orange-300 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-emeraldDeep-50 text-emeraldDeep-700 flex items-center justify-center mb-5">
+                        <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-emeraldDeep-950 mb-2">
+                        2. Simulator de recuperare (ROI)
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Algoritm digital în care proprietarii introduc factura lunară la încălzire și tipul de lucrare pentru a vedea economiile anuale reale și numărul exact de ani necesari amortizării.
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:border-orange-300 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-50 text-cyan-700 flex items-center justify-center mb-5">
+                        <i data-lucide="handshake" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-emeraldDeep-950 mb-2">
+                        3. Recomandări inteligente &amp; Meșteri
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Conectarea automată cu meșteri locali verificați și furnizori de materiale termoizolante și geamuri termopan din Republica Moldova.
+                    </p>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE DEMO: HARTA INTERACTIVĂ FLIR (ÎNAINTE vs DUPĂ IZOLARE) -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+                <div class="bg-emeraldDeep-950 text-white px-6 py-5 sm:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2 text-orange-400 text-xs font-bold uppercase tracking-wider mb-1">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                            <span>Demo Interactiv Platformă Digitală</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl sm:text-2xl">
+                            Hartă Termică Interactivă a Clădirii (Spectru FLIR)
+                        </h3>
+                    </div>
+
+                    <!-- Toggle Before / After Insulation -->
+                    <div class="inline-flex bg-white/10 p-1.5 rounded-2xl border border-white/15 self-start md:self-auto">
+                        <button id="btnThermalBefore" onclick="setThermalMode('before')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-orange-500 text-white shadow transition-all">
+                            Înainte de izolare (Pierderi)
+                        </button>
+                        <button id="btnThermalAfter" onclick="setThermalMode('after')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 hover:text-white transition-all">
+                            După izolare (-28% factură)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-12">
+                    <!-- Interactive Building Canvas / Visual -->
+                    <div class="lg:col-span-7 p-6 sm:p-8 bg-slate-900 relative flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-xs text-slate-300 mb-4">
+                            <span id="scanStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/20 text-red-300 border border-red-500/30 font-medium">
+                                <span class="w-2 h-2 rounded-full bg-red-400"></span> Status: Pierderi termice majore detectate
+                            </span>
+                            <span class="font-mono text-slate-400">Apasă pe punctele luminoase</span>
+                        </div>
+
+                        <!-- Building Interactive Scene -->
+                        <div class="relative w-full aspect-[16/10] bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden select-none">
+                            <!-- SVG Building -->
+                            <svg id="interactiveBuildingSvg" viewBox="0 0 600 360" class="w-full h-full">
+                                <defs>
+                                    <!-- Before Gradients -->
+                                    <linearGradient id="roofBefore" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#ef4444"/>
+                                        <stop offset="100%" stop-color="#f97316"/>
+                                    </linearGradient>
+                                    <linearGradient id="wallBefore" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#0284c7"/>
+                                        <stop offset="50%" stop-color="#f59e0b"/>
+                                        <stop offset="100%" stop-color="#ea580c"/>
+                                    </linearGradient>
+                                    <!-- After Gradients (Insulated - Cool Blue/Teal) -->
+                                    <linearGradient id="roofAfter" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#1d4ed8"/>
+                                        <stop offset="100%" stop-color="#0284c7"/>
+                                    </linearGradient>
+                                    <linearGradient id="wallAfter" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#1e3a8a"/>
+                                        <stop offset="50%" stop-color="#0369a1"/>
+                                        <stop offset="100%" stop-color="#0f766e"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Sky & Grid -->
+                                <rect width="600" height="360" fill="#060d1f"/>
+                                <g stroke="#1e293b" stroke-width="0.5" opacity="0.5">
+                                    <line x1="0" y1="60" x2="600" y2="60"/>
+                                    <line x1="0" y1="120" x2="600" y2="120"/>
+                                    <line x1="0" y1="180" x2="600" y2="180"/>
+                                    <line x1="0" y1="240" x2="600" y2="240"/>
+                                    <line x1="150" y1="0" x2="150" y2="360"/>
+                                    <line x1="300" y1="0" x2="300" y2="360"/>
+                                    <line x1="450" y1="0" x2="450" y2="360"/>
+                                </g>
+
+                                <!-- Ground -->
+                                <rect y="310" width="600" height="50" fill="#0b1630"/>
+
+                                <!-- House / Apartment Block Structure -->
+                                <!-- Roof -->
+                                <polygon id="svgRoof" points="95,130 300,45 505,130" fill="url(#roofBefore)" stroke="#38bdf8" stroke-width="1.5"/>
+                                <!-- Main Facade -->
+                                <rect id="svgWall" x="120" y="130" width="360" height="180" rx="4" fill="url(#wallBefore)" stroke="#38bdf8" stroke-width="1"/>
+                                
+                                <!-- Balcony Slab (Thermal Bridge) -->
+                                <rect id="svgBalcony" x="345" y="205" width="145" height="14" rx="2" fill="#ef4444"/>
+                                <rect x="350" y="170" width="135" height="35" fill="none" stroke="#94a3b8" stroke-width="2"/>
+
+                                <!-- Windows Left Top & Bottom -->
+                                <rect id="svgWin1" x="155" y="155" width="65" height="50" rx="3" fill="#ef4444" stroke="#fef08a" stroke-width="2"/>
+                                <rect id="svgWin2" x="155" y="230" width="65" height="50" rx="3" fill="#f97316" stroke="#fef08a" stroke-width="2"/>
+                                
+                                <!-- Center Window -->
+                                <rect id="svgWin3" x="265" y="155" width="65" height="50" rx="3" fill="#ef4444" stroke="#fef08a" stroke-width="2"/>
+
+                                <!-- Entrance Door -->
+                                <rect id="svgDoor" x="275" y="235" width="48" height="75" rx="2" fill="#ea580c" stroke="#fed7aa" stroke-width="1.5"/>
+
+                                <!-- IoT Sensor Node Indicator -->
+                                <circle cx="445" cy="265" r="7" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+                                <text x="380" y="290" fill="#a7f3d0" font-size="10" font-family="monospace">Senzor IoT #04</text>
+                            </svg>
+
+                            <!-- Clickable Interactive Hotspots Overlay -->
+                            <button onclick="selectHotspot('roof')" id="hs-roof" style="top: 22%; left: 48%;" class="hotspot-pulse absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-red-500 text-white font-bold text-xs flex items-center justify-center shadow-lg border-2 border-white cursor-pointer transition-transform hover:scale-110" title="Acoperiș / Mansardă">
+                                1
+                            </button>
+
+                            <button onclick="selectHotspot('windows')" id="hs-windows" style="top: 49%; left: 31%;" class="hotspot-pulse absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-orange-500 text-white font-bold text-xs flex items-center justify-center shadow-lg border-2 border-white cursor-pointer transition-transform hover:scale-110" title="Geamuri și Tâmplărie">
+                                2
+                            </button>
+
+                            <button onclick="selectHotspot('walls')" id="hs-walls" style="top: 72%; left: 26%;" class="hotspot-pulse absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-amber-500 text-white font-bold text-xs flex items-center justify-center shadow-lg border-2 border-white cursor-pointer transition-transform hover:scale-110" title="Pereți Exteriori Neizolați">
+                                3
+                            </button>
+
+                            <button onclick="selectHotspot('balcony')" id="hs-balcony" style="top: 58%; left: 71%;" class="hotspot-pulse absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-red-600 text-white font-bold text-xs flex items-center justify-center shadow-lg border-2 border-white cursor-pointer transition-transform hover:scale-110" title="Punte Termică Balcon">
+                                4
+                            </button>
+                        </div>
+
+                        <!-- Thermal Scale Footer -->
+                        <div class="mt-4">
+                            <div class="h-2.5 w-full rounded-full thermal-spectrum-bar"></div>
+                            <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-1.5">
+                                <span>-6°C (Barieră termică optimă)</span>
+                                <span>+6°C (Pierdere moderată)</span>
+                                <span class="text-orange-400 font-semibold">+20°C (Pierdere critică)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Diagnostic Panel -->
+                    <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-white">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Diagnostic Zonă Selectată</span>
+                                <span id="hotspotBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-red-100 text-red-700">Pierdere: 35% din căldură</span>
+                            </div>
+
+                            <h4 id="hotspotTitle" class="font-display font-bold text-xl text-emeraldDeep-950 mb-2">
+                                1. Acoperiș și Mansardă Neizolată
+                            </h4>
+                            <p id="hotspotDesc" class="text-sm text-slate-600 leading-relaxed mb-5">
+                                Căldura se ridică natural spre tavan. Scanarea cu drona termică arată o diferență de +14.2°C față de exterior pe toată suprafața acoperișului, indicând lipsa stratului de vată bazaltică.
+                            </p>
+
+                            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-3 mb-6">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-slate-500">Temperatură suprafață (FLIR):</span>
+                                    <span id="hotspotTemp" class="font-mono font-bold text-red-600">+16.4°C (Critic)</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-slate-500">Recomandare tehnică:</span>
+                                    <span id="hotspotFix" class="font-semibold text-emeraldDeep-900 text-right">Izolare vată minerală 20 cm</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-slate-500">Meșter / Furnizor verificat:</span>
+                                    <span id="hotspotPartner" class="font-semibold text-orange-600">EcoIzolări Moldova SRL</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Zone Selector Pills -->
+                        <div>
+                            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2.5">Inspectează altă zonă:</p>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="selectHotspot('roof')" class="text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-orange-400 text-xs font-semibold text-slate-700 transition-colors">
+                                    1. Acoperiș / Mansardă
+                                </button>
+                                <button onclick="selectHotspot('windows')" class="text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-orange-400 text-xs font-semibold text-slate-700 transition-colors">
+                                    2. Geamuri / Tâmplărie
+                                </button>
+                                <button onclick="selectHotspot('walls')" class="text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-orange-400 text-xs font-semibold text-slate-700 transition-colors">
+                                    3. Pereți Exteriori
+                                </button>
+                                <button onclick="selectHotspot('balcony')" class="text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-orange-400 text-xs font-semibold text-slate-700 transition-colors">
+                                    4. Punte Termică Balcon
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. SIMULATOR INTERACTIV DE RECUPERARE A INVESTIȚIEI (ROI) ==================== -->
+    <section id="simulator" class="py-16 sm:py-24 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-orange-600 bg-orange-50 px-3 py-1 rounded-full mb-3">
+                    Algoritm Digital TermoScan MD
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-emeraldDeep-950 tracking-tight">
+                    Simulator de Recuperare a Investiției (ROI)
+                </h2>
+                <p class="mt-3 text-slate-600 text-base sm:text-lg">
+                    Introdu factura lunară la încălzire și tipul de lucrare pentru a calcula economiile anuale reale și numărul exact de ani necesari amortizării (<code class="text-xs bg-slate-100 px-2 py-0.5 rounded font-mono text-emeraldDeep-900">Investiția ÷ Economia anuală</code>).
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Controls -->
+                <div class="lg:col-span-6 bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-6">
+                    <!-- 1. Building Type -->
+                    <div>
+                        <label class="block text-sm font-bold text-emeraldDeep-950 mb-2.5">1. Tipul clădirii</label>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <button type="button" onclick="setBuildingType('apartament')" id="bld-apartament" class="bld-btn py-3 px-3 rounded-xl border-2 border-emeraldDeep-900 bg-emeraldDeep-900 text-white text-xs sm:text-sm font-bold transition-all">
+                                Apartament
+                            </button>
+                            <button type="button" onclick="setBuildingType('casa')" id="bld-casa" class="bld-btn py-3 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-emeraldDeep-700 text-xs sm:text-sm font-semibold transition-all">
+                                Casă Individuală
+                            </button>
+                            <button type="button" onclick="setBuildingType('bloc')" id="bld-bloc" class="bld-btn py-3 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-emeraldDeep-700 text-xs sm:text-sm font-semibold transition-all">
+                                Bloc / Școală
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Monthly Heating Bill Slider -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="monthlyBillSlider" class="text-sm font-bold text-emeraldDeep-950">2. Factura lunară medie la încălzire</label>
+                            <span class="font-display font-extrabold text-xl text-orange-600"><span id="monthlyBillDisplay">3,500</span> MDL/lună</span>
+                        </div>
+                        <input type="range" id="monthlyBillSlider" min="1000" max="25000" step="250" value="3500" class="w-full" oninput="calculateROI()">
+                        <div class="flex justify-between text-xs text-slate-400 mt-1">
+                            <span>1,000 MDL</span>
+                            <span>12,500 MDL</span>
+                            <span>25,000 MDL</span>
+                        </div>
+                    </div>
+
+                    <!-- 3. Heating Months per Year -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="heatingMonthsSlider" class="text-sm font-bold text-emeraldDeep-950">3. Luni de sezon rece pe an</label>
+                            <span class="font-bold text-sm text-emeraldDeep-900"><span id="heatingMonthsDisplay">5</span> luni / an</span>
+                        </div>
+                        <input type="range" id="heatingMonthsSlider" min="4" max="7" step="1" value="5" class="w-full" oninput="calculateROI()">
+                    </div>
+
+                    <!-- 4. Renovation Work Type -->
+                    <div>
+                        <label for="workTypeSelect" class="block text-sm font-bold text-emeraldDeep-950 mb-2">4. Tipul de lucrare recomandată de audit</label>
+                        <select id="workTypeSelect" onchange="calculateROI()" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3.5 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emeraldDeep-800">
+                            <option value="windows">Schimbare geamuri termopan + etanșare (Economie ~20%)</option>
+                            <option value="walls" selected>Izolare termică pereți exteriori (Economie ~25%)</option>
+                            <option value="roof">Izolare acoperiș / mansardă (Economie ~24%)</option>
+                            <option value="full">Renovare completă direcționată prin audit (Economie ~30%)</option>
+                        </select>
+                    </div>
+
+                    <!-- 5. Casa Verde / FEERM Grant Toggle -->
+                    <div class="bg-emeraldDeep-50 border border-emeraldDeep-200 rounded-2xl p-4 flex items-center justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-bold text-emeraldDeep-950">Programul „Casa Verde” (FEERM)</span>
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emeraldDeep-800 text-white">-50% Grant</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-0.5">
+                                Co-finanțare guvernamentală de până la 50% (plafon max. 200,000 MDL) pentru eficiență energetică.
+                            </p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                            <input type="checkbox" id="grantToggle" class="sr-only peer" onchange="calculateROI()">
+                            <div class="w-12 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emeraldDeep-800"></div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Right Results Dashboard -->
+                <div class="lg:col-span-6 thermal-gradient-bg text-white rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+                    <div class="flex items-center justify-between border-b border-white/15 pb-4">
+                        <div>
+                            <span class="text-xs uppercase tracking-wider text-emerald-200 font-semibold">Rezultat Simulare Personalizată</span>
+                            <h3 class="font-display font-bold text-xl sm:text-2xl mt-0.5">Proiecție Financiară &amp; Amortizare</h3>
+                        </div>
+                        <span id="savingsPercentBadge" class="bg-orange-500 text-white font-display font-extrabold text-sm px-3.5 py-1.5 rounded-xl">
+                            -25% Factură
+                        </span>
+                    </div>
+
+                    <!-- Primary KPIs -->
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="bg-white/10 border border-white/15 rounded-2xl p-5 backdrop-blur-sm">
+                            <div class="text-xs text-emerald-200 font-medium mb-1">Economie Anuală Estimată</div>
+                            <div class="font-display font-extrabold text-3xl text-orange-400">
+                                <span id="annualSavingsResult">4,375</span> <span class="text-base font-semibold">MDL/an</span>
+                            </div>
+                            <div class="text-xs text-emerald-100/80 mt-1">
+                                Bani economisiți în fiecare sezon rece
+                            </div>
+                        </div>
+
+                        <div class="bg-white/10 border border-white/15 rounded-2xl p-5 backdrop-blur-sm">
+                            <div class="text-xs text-emerald-200 font-medium mb-1">Termen Recuperare Investiție</div>
+                            <div class="font-display font-extrabold text-3xl text-cyan-300">
+                                <span id="paybackYearsResult">4.8</span> <span class="text-base font-semibold">ani</span>
+                            </div>
+                            <div class="text-xs text-emerald-100/80 mt-1">
+                                Formula: Investiție ÷ Economie anuală
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Financial Breakdown -->
+                    <div class="bg-emeraldDeep-950/60 rounded-2xl p-5 border border-white/10 space-y-3 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-emerald-200">Cost total estimat lucrare:</span>
+                            <span class="font-bold text-white"><span id="grossCostResult">21,000</span> MDL</span>
+                        </div>
+                        <div id="grantRow" class="hidden flex justify-between text-emerald-300">
+                            <span>Subvenție Grant Casa Verde (50%):</span>
+                            <span class="font-bold">-<span id="grantAmountResult">10,500</span> MDL</span>
+                        </div>
+                        <div class="flex justify-between border-t border-white/10 pt-2.5">
+                            <span class="text-emerald-100 font-medium">Contribuție proprie netă:</span>
+                            <span class="font-display font-extrabold text-lg text-white"><span id="netInvestmentResult">21,000</span> MDL</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-emerald-200">Economie cumulată în 10 ani:</span>
+                            <span class="font-bold text-orange-300"><span id="tenYearSavingsResult">43,750</span> MDL</span>
+                        </div>
+                    </div>
+
+                    <!-- Smart Partner Match Box -->
+                    <div class="bg-white/10 border border-white/15 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-orange-500/20 border border-orange-400/40 text-orange-300 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold text-orange-300 uppercase">Recomandare Inteligentă</div>
+                                <div id="recommendedPartnerText" class="text-xs sm:text-sm text-white font-medium">
+                                    3 meșteri verificați disponibili pentru izolare pereți în zona ta.
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="openBookingModal('Audit + Ofertă Meșteri Verificați')" class="w-full sm:w-auto shrink-0 bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors">
+                            Cere Oferte
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4.5 TRANSPARENȚĂ FINANCIARĂ COMPLETĂ (LOCATAR & FIRMĂ) ==================== -->
+    <section id="finante" class="py-16 sm:py-24 bg-slate-100/80 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header -->
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-emeraldDeep-800 bg-emeraldDeep-100 px-3.5 py-1 rounded-full mb-3">
+                    <i data-lucide="wallet" class="w-3.5 h-3.5"></i> Transparență Financiară Totală (Tarife ANRE Octombrie 2026)
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-emeraldDeep-950 tracking-tight">
+                    Cât Cheltuie Locatarul vs. Veniturile &amp; Cheltuielile TermoScan MD
+                </h2>
+                <p class="mt-3 text-slate-600 text-base sm:text-lg">
+                    Arătăm recuperarea investiției de două ori: <strong>pentru locatar</strong> (cât economisește din factura lunară la căldură) și <strong>pentru afacerea noastră</strong> (CAPEX, OPEX, venituri lunare și termenul de amortizare).
+                </p>
+            </div>
+
+            <!-- PART A: CHELTUIELILE LUNARE ALE LOCATARULUI (ANRE OCT 2026) -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-8 lg:p-10 mb-12">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-100 mb-8">
+                    <div>
+                        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 mb-1">
+                            <i data-lucide="receipt" class="w-4 h-4"></i> 1. Analiza Facturii Lunare a Locatarului (Sursă: ANRE Octombrie 2026)
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-emeraldDeep-950">
+                            Cât plătește lunar o familie pentru încălzire în Moldova?
+                        </h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-xs font-mono">
+                        <span class="bg-emeraldDeep-50 text-emeraldDeep-900 border border-emeraldDeep-200 px-3 py-1.5 rounded-xl font-bold">
+                            Termoelectrica: 3,277 lei/Gcal
+                        </span>
+                        <span class="bg-orange-50 text-orange-800 border border-orange-200 px-3 py-1.5 rounded-xl font-bold">
+                            CET-Nord: 3,374 lei/Gcal
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Reference Apartment Cards + Interactive Tenant Bill Mini-Calculator -->
+                <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                    <!-- Left 6 cols: Concrete Reference Examples (1-room & 2-room apartments) -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Conform tarifelor reglementate de <strong>ANRE (octombrie 2026)</strong>, un bloc vechi neizolat consumă în medie <span class="font-semibold text-slate-900">~0,015 Gcal/m² pe lună</span> în sezonul rece. Iată impactul real în bugetul locatarului:
+                        </p>
+
+                        <!-- 1-Room Apartment Card -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-display font-bold text-base text-emeraldDeep-950">Apartament 1 cameră (~35 m²)</span>
+                                <span class="text-xs font-bold bg-red-100 text-red-700 px-2.5 py-0.5 rounded-full">Fără izolare</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-3 text-center">
+                                <div class="bg-white p-3 rounded-xl border border-slate-200/70">
+                                    <div class="text-[11px] text-slate-500">Înainte de audit</div>
+                                    <div class="font-display font-extrabold text-lg text-red-600">~1,720 MDL</div>
+                                    <div class="text-[10px] text-slate-400">pe lună</div>
+                                </div>
+                                <div class="bg-white p-3 rounded-xl border border-slate-200/70">
+                                    <div class="text-[11px] text-slate-500">După (-28%)</div>
+                                    <div class="font-display font-extrabold text-lg text-emeraldDeep-800">~1,238 MDL</div>
+                                    <div class="text-[10px] text-slate-400">pe lună</div>
+                                </div>
+                                <div class="bg-emeraldDeep-900 text-white p-3 rounded-xl">
+                                    <div class="text-[11px] text-emerald-200">Economie / iarnă</div>
+                                    <div class="font-display font-extrabold text-lg text-orange-400">+2,410 MDL</div>
+                                    <div class="text-[10px] text-emerald-200">5 luni sezon</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2-Room Apartment Card -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-display font-bold text-base text-emeraldDeep-950">Apartament 2 camere (~52 m²)</span>
+                                <span class="text-xs font-bold bg-red-100 text-red-700 px-2.5 py-0.5 rounded-full">Fără izolare</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-3 text-center">
+                                <div class="bg-white p-3 rounded-xl border border-slate-200/70">
+                                    <div class="text-[11px] text-slate-500">Înainte de audit</div>
+                                    <div class="font-display font-extrabold text-lg text-red-600">~2,556 MDL</div>
+                                    <div class="text-[10px] text-slate-400">pe lună</div>
+                                </div>
+                                <div class="bg-white p-3 rounded-xl border border-slate-200/70">
+                                    <div class="text-[11px] text-slate-500">După (-28%)</div>
+                                    <div class="font-display font-extrabold text-lg text-emeraldDeep-800">~1,840 MDL</div>
+                                    <div class="text-[10px] text-slate-400">pe lună</div>
+                                </div>
+                                <div class="bg-emeraldDeep-900 text-white p-3 rounded-xl">
+                                    <div class="text-[11px] text-emerald-200">Economie / iarnă</div>
+                                    <div class="font-display font-extrabold text-lg text-orange-400">+3,580 MDL</div>
+                                    <div class="text-[10px] text-emerald-200">5 luni sezon</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right 6 cols: Interactive Mini-Calculator for Tenant Monthly Bill -->
+                    <div class="lg:col-span-6 bg-emeraldDeep-950 text-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-bold uppercase tracking-wider text-orange-400">Mini-Calculator Factură Locatar</span>
+                                <i data-lucide="flame" class="w-4 h-4 text-orange-400"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-xl mb-5">Calculează cheltuiala ta lunară exactă</h4>
+
+                            <!-- Provider Select -->
+                            <div class="mb-4">
+                                <label for="tenantProviderSelect" class="block text-xs font-semibold text-emerald-200 mb-1.5">Furnizor Energie Termică (Tarif ANRE Oct 2026)</label>
+                                <select id="tenantProviderSelect" onchange="calculateTenantBill()" class="w-full bg-white/10 border border-white/20 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-orange-400">
+                                    <option value="3277" class="text-slate-900">Termoelectrica (Chișinău) — 3,277 lei/Gcal</option>
+                                    <option value="3374" class="text-slate-900">CET-Nord (Bălți) — 3,374 lei/Gcal</option>
+                                </select>
+                            </div>
+
+                            <!-- Area Slider -->
+                            <div class="mb-5">
+                                <div class="flex justify-between text-xs mb-1.5">
+                                    <span class="text-emerald-200 font-semibold">Suprafața încălzită a locuinței</span>
+                                    <span class="font-display font-extrabold text-base text-orange-400"><span id="tenantAreaDisplay">52</span> m²</span>
+                                </div>
+                                <input type="range" id="tenantAreaSlider" min="25" max="150" step="1" value="52" class="w-full" oninput="calculateTenantBill()">
+                                <div class="flex justify-between text-[10px] text-emerald-300/60 mt-1">
+                                    <span>25 m² (Garsonieră)</span>
+                                    <span>52 m² (2 cam.)</span>
+                                    <span>150 m² (Casă)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Output Box -->
+                        <div class="bg-white/10 border border-white/15 rounded-2xl p-4 space-y-2.5">
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-emerald-100">Factură lunară estimată (actual):</span>
+                                <span class="font-display font-extrabold text-xl text-red-300"><span id="tenantCurrentBill">2,556</span> MDL/lună</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-emerald-100">Factură după renovare (-28%):</span>
+                                <span class="font-display font-extrabold text-xl text-cyan-300"><span id="tenantNewBill">1,840</span> MDL/lună</span>
+                            </div>
+                            <div class="border-t border-white/15 pt-2 flex justify-between items-center text-xs sm:text-sm">
+                                <span class="font-bold text-orange-300">Bani salvați de locatar / lună:</span>
+                                <span class="font-display font-extrabold text-lg text-orange-400">+<span id="tenantMonthlySave">716</span> MDL/lună</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PART B: VENITURILE & CHELTUIELILE FIRMEI TERMOSCAN MD (CAPEX, OPEX & PAYBACK) -->
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Left 5 Cols: CAPEX & OPEX Breakdown -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- CAPEX Card -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-50 px-3 py-1 rounded-full">Investiție Inițială (CAPEX)</span>
+                            <span class="font-display font-extrabold text-lg text-emeraldDeep-950">62,500 MDL</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-emeraldDeep-950 mb-3">
+                            2. Cheltuieli de Lansare Echipamente
+                        </h3>
+                        <ul class="space-y-2.5 text-sm text-slate-700">
+                            <li class="flex justify-between pb-2 border-b border-slate-100">
+                                <span>Cameră termică portabilă FLIR / Testo</span>
+                                <span class="font-mono font-bold text-slate-900">12,500 MDL</span>
+                            </li>
+                            <li class="flex justify-between pb-2 border-b border-slate-100">
+                                <span>Dronă termică inspecții acoperișuri/blocuri</span>
+                                <span class="font-mono font-bold text-slate-900">38,000 MDL</span>
+                            </li>
+                            <li class="flex justify-between pb-2 border-b border-slate-100">
+                                <span>Kit senzori IoT temperatură &amp; umiditate (10 buc.)</span>
+                                <span class="font-mono font-bold text-slate-900">4,500 MDL</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span>Dezvoltare platformă web &amp; simulator ROI</span>
+                                <span class="font-mono font-bold text-slate-900">7,500 MDL</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- OPEX Card -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep-800 bg-emeraldDeep-50 px-3 py-1 rounded-full">Costuri Fixe Lunare (OPEX)</span>
+                            <span class="font-display font-extrabold text-lg text-emeraldDeep-950">26,500 MDL/lună</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-emeraldDeep-950 mb-3">
+                            3. Cheltuieli Operaționale Lunare
+                        </h3>
+                        <ul class="space-y-2.5 text-sm text-slate-700">
+                            <li class="flex justify-between pb-2 border-b border-slate-100">
+                                <span>Salarii echipă (inginer termograf &amp; vânzări)</span>
+                                <span class="font-mono font-bold text-slate-900">18,000 MDL</span>
+                            </li>
+                            <li class="flex justify-between pb-2 border-b border-slate-100">
+                                <span>Transport &amp; deplasări inspecții pe teren</span>
+                                <span class="font-mono font-bold text-slate-900">4,000 MDL</span>
+                            </li>
+                            <li class="flex justify-between pb-2 border-b border-slate-100">
+                                <span>Marketing digital (Facebook/Instagram/TikTok)</span>
+                                <span class="font-mono font-bold text-slate-900">3,000 MDL</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span>Servere cloud, hosting &amp; mentenanță tehnică</span>
+                                <span class="font-mono font-bold text-slate-900">1,500 MDL</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right 7 Cols: Interactive Business Revenue & Profit Simulator -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-slate-100 mb-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emeraldDeep-700">4. Modelul de Venituri &amp; Recuperare Firmă</span>
+                            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-emeraldDeep-950 mt-0.5">
+                                Proiecție Venituri Lunare &amp; Profit Net TermoScan MD
+                            </h3>
+                        </div>
+                        <span class="text-xs font-bold bg-orange-100 text-orange-800 px-3 py-1 rounded-full self-start sm:self-auto">
+                            +10% Comision Afiliere
+                        </span>
+                    </div>
+
+                    <!-- Sliders for Monthly Orders -->
+                    <div class="space-y-4 mb-6">
+                        <!-- Apartamente -->
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1">
+                                <span class="font-semibold text-slate-700">Audituri Apartament (1,200 MDL / buc.)</span>
+                                <span class="font-bold text-emeraldDeep-900"><span id="bizAptCount">12</span> comenzi = <span id="bizAptRev">14,400</span> MDL</span>
+                            </div>
+                            <input type="range" id="bizAptSlider" min="0" max="40" step="1" value="12" class="w-full" oninput="calculateBusinessFinances()">
+                        </div>
+
+                        <!-- Case -->
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1">
+                                <span class="font-semibold text-slate-700">Audituri Casă Individuală (2,800 MDL / buc.)</span>
+                                <span class="font-bold text-emeraldDeep-900"><span id="bizHouseCount">6</span> comenzi = <span id="bizHouseRev">16,800</span> MDL</span>
+                            </div>
+                            <input type="range" id="bizHouseSlider" min="0" max="25" step="1" value="6" class="w-full" oninput="calculateBusinessFinances()">
+                        </div>
+
+                        <!-- Blocuri / Școli -->
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm mb-1">
+                                <span class="font-semibold text-slate-700">Audituri Bloc / Școală / Spital (5,500 MDL / buc.)</span>
+                                <span class="font-bold text-emeraldDeep-900"><span id="bizBlockCount">2</span> comenzi = <span id="bizBlockRev">11,000</span> MDL</span>
+                            </div>
+                            <input type="range" id="bizBlockSlider" min="0" max="10" step="1" value="2" class="w-full" oninput="calculateBusinessFinances()">
+                        </div>
+                    </div>
+
+                    <!-- Financial Summary Grid -->
+                    <div class="grid sm:grid-cols-2 gap-4 mb-5">
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                            <div class="text-xs text-slate-500">Venituri din pachete de audit:</div>
+                            <div class="font-display font-bold text-lg text-slate-900"><span id="bizAuditRevenue">42,200</span> MDL/lună</div>
+                            <div class="text-xs text-emeraldDeep-700 font-semibold mt-1">
+                                + Comisioane afiliere (10%): <span id="bizAffiliateRevenue">6,800</span> MDL
+                            </div>
+                        </div>
+
+                        <div class="bg-emeraldDeep-50 border border-emeraldDeep-200 rounded-2xl p-4">
+                            <div class="text-xs text-emeraldDeep-800 font-semibold">Venit Total Brut Lunar:</div>
+                            <div class="font-display font-extrabold text-2xl text-emeraldDeep-950"><span id="bizTotalRevenue">49,000</span> MDL</div>
+                            <div class="text-xs text-slate-600 mt-1">
+                                Minus OPEX lunar: <strong>26,500 MDL</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom KPI Banner: Net Profit & Company Payback -->
+                    <div class="thermal-gradient-bg text-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="text-xs uppercase tracking-wider text-emerald-200">Profit Net Lunar Estimat</div>
+                            <div class="font-display font-extrabold text-3xl text-orange-400">
+                                <span id="bizNetProfit">22,500</span> <span class="text-base font-semibold">MDL/lună</span>
+                            </div>
+                        </div>
+
+                        <div class="sm:text-right border-t sm:border-t-0 pt-3 sm:pt-0 border-white/15 w-full sm:w-auto">
+                            <div class="text-xs uppercase tracking-wider text-cyan-200">Recuperare Investiție Firmă (CAPEX)</div>
+                            <div class="font-display font-extrabold text-2xl text-cyan-300">
+                                <span id="bizPaybackMonths">2.8</span> <span class="text-sm font-semibold">luni</span>
+                            </div>
+                            <div class="text-[11px] text-emerald-100/80">62,500 MDL ÷ Profit lunar</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. STRUCTURA PACHETELOR DE PREȚURI ==================== -->
+    <section id="pachete" class="py-16 sm:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-emeraldDeep-700 bg-emeraldDeep-100 px-3 py-1 rounded-full mb-3">
+                    Model Financiar Propus
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-emeraldDeep-950 tracking-tight">
+                    Pachete Transparente de Audit Termic
+                </h2>
+                <p class="mt-3 text-slate-600 text-base sm:text-lg">
+                    Investiția în audit se amortizează încă din prima iarnă prin evitarea lucrărilor inutile și scăderea facturii cu 20–30%.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+                <!-- Package 1: Apartament -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-7 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-xl transition-shadow">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">Rezidențial</span>
+                            <i data-lucide="building-2" class="w-5 h-5 text-emeraldDeep-700"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-emeraldDeep-950">Pachet Apartament</h3>
+                        <p class="text-sm text-slate-500 mt-1">Ideal pentru apartamente în blocuri vechi sau noi.</p>
+
+                        <div class="my-6 pb-6 border-b border-slate-100">
+                            <span class="font-display font-extrabold text-4xl text-emeraldDeep-950">1,200</span>
+                            <span class="text-base font-bold text-slate-500"> MDL</span>
+                            <span class="block text-xs text-slate-400 mt-1">Plată unică per audit complet</span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emeraldDeep-600 shrink-0 mt-0.5"></i>
+                                <span>Scanare termică <strong>geamuri, balcoane și pereți exteriori</strong> din interior și exterior</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emeraldDeep-600 shrink-0 mt-0.5"></i>
+                                <span>Detectarea infiltrațiilor de aer rece prin tâmplărie</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emeraldDeep-600 shrink-0 mt-0.5"></i>
+                                <span><strong>Raport PDF scurt</strong> cu imagini termice și recomandări prioritare</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openBookingModal('Pachet Apartament — 1,200 MDL')" class="w-full py-3.5 px-5 rounded-2xl border-2 border-emeraldDeep-900 text-emeraldDeep-900 hover:bg-emeraldDeep-900 hover:text-white font-bold text-sm transition-colors">
+                        Comandă Pachet Apartament
+                    </button>
+                </div>
+
+                <!-- Package 2: Casă Individuală (Featured) -->
+                <div class="bg-emeraldDeep-950 text-white rounded-3xl border-2 border-orange-500 p-7 sm:p-8 flex flex-col justify-between shadow-2xl relative">
+                    <div class="absolute -top-3.5 right-6 bg-orange-500 text-white text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow">
+                        Cel mai solicitat
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-orange-300">Audit Complet</span>
+                            <i data-lucide="home" class="w-5 h-5 text-orange-400"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-white">Pachet Casă Individuală</h3>
+                        <p class="text-sm text-emerald-200/80 mt-1">Inspecție integrală de la fundație până la acoperiș.</p>
+
+                        <div class="my-6 pb-6 border-b border-white/15">
+                            <span class="font-display font-extrabold text-4xl text-orange-400">2,800</span>
+                            <span class="text-base font-bold text-emerald-100"> MDL</span>
+                            <span class="block text-xs text-emerald-200/70 mt-1">Include acces platformă digitală ROI</span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-emerald-50 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-orange-400 shrink-0 mt-0.5"></i>
+                                <span>Audit complet <strong>fațadă, acoperiș, mansardă și subsol</strong> cu cameră FLIR/Testo</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-orange-400 shrink-0 mt-0.5"></i>
+                                <span>Monitorizare puncte critice cu senzori IoT de temperatură/umiditate</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-orange-400 shrink-0 mt-0.5"></i>
+                                <span><strong>Acces la simulatorul digital de ROI</strong> și conectare cu meșteri verificați</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-orange-400 shrink-0 mt-0.5"></i>
+                                <span>Ghid de eligibilitate pentru grantul <em>Casa Verde (FEERM)</em></span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openBookingModal('Pachet Casă Individuală — 2,800 MDL')" class="w-full py-3.5 px-5 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm shadow-lg shadow-orange-500/25 transition-colors">
+                        Comandă Audit Casă
+                    </button>
+                </div>
+
+                <!-- Package 3: Bloc / Școală / Spital -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-7 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-xl transition-shadow">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-50 text-cyan-800">ACC / ASL &amp; Sector Public</span>
+                            <i data-lucide="building" class="w-5 h-5 text-cyan-700"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-emeraldDeep-950">Bloc / Școală / Spital</h3>
+                        <p class="text-sm text-slate-500 mt-1">Pentru asociații de locatari, primării și instituții publice.</p>
+
+                        <div class="my-6 pb-6 border-b border-slate-100">
+                            <span class="font-display font-extrabold text-4xl text-emeraldDeep-950">5,500</span>
+                            <span class="text-base font-bold text-slate-500"> MDL</span>
+                            <span class="block text-xs text-slate-400 mt-1">Scanare aeriană cu dronă + Hartă 3D</span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emeraldDeep-600 shrink-0 mt-0.5"></i>
+                                <span><strong>Scanare aeriană cu dronă termică</strong> pentru acoperișuri și fațade înalte</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emeraldDeep-600 shrink-0 mt-0.5"></i>
+                                <span><strong>Hartă interactivă 3D</strong> a pierderilor de căldură pe întreg imobilul</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emeraldDeep-600 shrink-0 mt-0.5"></i>
+                                <span><strong>Prezentare în fața conducerii / asociației (ACC/ASL)</strong> cu plan de amortizare</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openBookingModal('Pachet Bloc / Școală / Spital — 5,500 MDL')" class="w-full py-3.5 px-5 rounded-2xl border-2 border-emeraldDeep-900 text-emeraldDeep-900 hover:bg-emeraldDeep-900 hover:text-white font-bold text-sm transition-colors">
+                        Solicită Audit Instituțional
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. BUSINESS MODEL CANVAS (MATRICEA COMPLETĂ) ==================== -->
+    <section id="canvas" class="py-16 sm:py-24 bg-white border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-orange-600 bg-orange-50 px-3 py-1 rounded-full mb-3">
+                    Arhitectură de Business
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-emeraldDeep-950 tracking-tight">
+                    Business Model Canvas — TermoScan MD
+                </h2>
+                <p class="mt-3 text-slate-600 text-base">
+                    Matricea completă a modelului de afaceri în 9 blocuri strategice: fezabil, scalabil și adaptat pieței din Republica Moldova.
+                </p>
+            </div>
+
+            <!-- 9-Block Structured Canvas Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- 1. Segmente de consumatori -->
+                <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-6 hover:border-emeraldDeep-600 transition-colors">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="w-7 h-7 rounded-lg bg-emeraldDeep-900 text-white font-bold text-xs flex items-center justify-center">1</span>
+                        <h3 class="font-display font-bold text-base text-emeraldDeep-950">Segmente de consumatori</h3>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-700 list-disc pl-4">
+                        <li>Asociații de proprietari (ACC / ASL) din blocuri vechi.</li>
+                        <li>Proprietari de case particulare.</li>
+                        <li>Sectorul public (școli, grădinițe) și mici afaceri (birouri, magazine).</li>
+                    </ul>
+                </div>
+
+                <!-- 2. Valoarea propusă -->
+                <div class="bg-orange-50/60 border border-orange-200 rounded-2xl p-6 hover:border-orange-500 transition-colors">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="w-7 h-7 rounded-lg bg-orange-500 text-white font-bold text-xs flex items-center justify-center">2</span>
+                        <h3 class="font-display font-bold text-base text-emeraldDeep-950">Valoarea propusă</h3>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-700 list-disc pl-4">
+                        <li>Rapoarte termice vizuale pe înțelesul tuturor.</li>
+                        <li>Simulator digital transparent pentru calculul amortizării (ROI).</li>
+                        <li>Economie garantată la factură de <strong>20–30%</strong> prin evitarea lucrărilor greșite.</li>
+                    </ul>
+                </div>
+
+                <!-- 3. Canale -->
+                <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-6 hover:border-emeraldDeep-600 transition-colors">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="w-7 h-7 rounded-lg bg-emeraldDeep-900 text-white font-bold text-xs flex items-center justify-center">3</span>
+                        <h3 class="font-display font-bold text-base text-emeraldDeep-950">Canale</h3>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-700 list-disc pl-4">
+                        <li>Site web și platformă web interactivă.</li>
+                        <li>Prezentări directe la ședințele ASL/ACC și la Primării/Direcții de Învățământ.</li>
+                        <li>Rețele sociale (marketing vizual cu imagini „Înainte/După termoviziune”).</li>
+                    </ul>
+                </div>
+
+                <!-- 4. Relații cu clienții -->
+                <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-6 hover:border-emeraldDeep-600 transition-colors">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="w-7 h-7 rounded-lg bg-emeraldDeep-900 text-white font-bold text-xs flex items-center justify-center">4</span>
+                        <h3 class="font-display font-bold text-base text-emeraldDeep-950">Relații cu clienții</h3>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-700 list-disc pl-4">
+                        <li>Consultanță personalizată pe teren cu inginerul termograf.</li>
+                        <li>Dashboard digital self-service pentru vizualizarea rapoartelor și simulărilor.</li>
+                    </ul>
+                </div>
+
+                <!-- 5. Surse de venit -->
+                <div class="bg-emeraldDeep-50/70 border border-emeraldDeep-200 rounded-2xl p-6 hover:border-emeraldDeep-600 transition-colors">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="w-7 h-7 rounded-lg bg-emeraldDeep-700 text-white font-bold text-xs flex items-center justify-center">5</span>
+                        <h3 class="font-display font-bold text-base text-emeraldDeep-950">Surse de venit</h3>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-700 list-disc pl-4">
+                        <li>Taxă fixă pe pachete de audit (Apartament: 1,200 MDL, Casă: 2,800 MDL, Bloc/Școală: 5,500 MDL).</li>
+                        <li>Comisioane de afiliere de la meșteri și furnizori de materiale recomandați.</li>
+                    </ul>
+                </div>
+
+                <!-- 6. Resurse cheie -->
+                <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-6 hover:border-emeraldDeep-600 transition-colors">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="w-7 h-7 rounded-lg bg-emeraldDeep-900 text-white font-bold text-xs flex items-center justify-center">6</span>
+                        <h3 class="font-display font-bold text-base text-emeraldDeep-950">Resurse cheie</h3>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-700 list-disc pl-4">
+                        <li>Echipamente de termoviziune (camere portabile FLIR/Testo, dronă termică, senzori IoT).</li>
+                        <li>Platformă web/soft de calcul ROI și hărți termice.</li>
+                        <li>Echipa tehnică (inginer, dezvoltator web, reprezentant vânzări).</li>
+                    </ul>
+                </div>
+
+                <!-- 7. Activități cheie -->
+                <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-6 hover:border-emeraldDeep-600 transition-colors">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="w-7 h-7 rounded-lg bg-emeraldDeep-900 text-white font-bold text-xs flex items-center justify-center">7</span>
+                        <h3 class="font-display font-bold text-base text-emeraldDeep-950">Activități cheie</h3>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-700 list-disc pl-4">
+                        <li>Efectuarea inspecțiilor pe teren și colectarea datelor termice.</li>
+                        <li>Dezvoltarea și mentenanța algoritmilor pe platforma web.</li>
+                        <li>Promovarea și educarea consumatorilor privind risipa termică.</li>
+                    </ul>
+                </div>
+
+                <!-- 8. Parteneri cheie -->
+                <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-6 hover:border-emeraldDeep-600 transition-colors">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="w-7 h-7 rounded-lg bg-emeraldDeep-900 text-white font-bold text-xs flex items-center justify-center">8</span>
+                        <h3 class="font-display font-bold text-base text-emeraldDeep-950">Parteneri cheie</h3>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-700 list-disc pl-4">
+                        <li>Companii locale de izolație și producători de geamuri termopan.</li>
+                        <li>Centrul Național pentru Energie Durabilă (CNED) / Proiecte cu finanțare externă.</li>
+                        <li>Administrațiile Publice Locale (APL).</li>
+                    </ul>
+                </div>
+
+                <!-- 9. Structura costurilor -->
+                <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-6 hover:border-emeraldDeep-600 transition-colors">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="w-7 h-7 rounded-lg bg-emeraldDeep-900 text-white font-bold text-xs flex items-center justify-center">9</span>
+                        <h3 class="font-display font-bold text-base text-emeraldDeep-950">Structura costurilor</h3>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-700 list-disc pl-4">
+                        <li>Achiziția și mentenanța echipamentelor (camere termice, dronă).</li>
+                        <li>Cheltuieli de dezvoltare software și servere.</li>
+                        <li>Costuri de transport, marketing și salarii echipă.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. STRUCTURA PREZENTĂRII VIDEO / PITCH (3 MINUTE) ==================== -->
+    <section id="pitch" class="py-16 sm:py-24 thermal-gradient-bg text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-orange-300 bg-white/10 px-3 py-1 rounded-full mb-3">
+                        <i data-lucide="video" class="w-3.5 h-3.5"></i> Scenariu Prezentare Innovation Camp
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight">
+                        Structura Prezentării Video / Pitch (3 Minute)
+                    </h2>
+                </div>
+                <p class="text-sm text-emerald-200 max-w-md">
+                    Cronometrare optimizată la 180 de secunde: cifre clare, demonstrație vizuală și calcul transparent al recuperării investiției.
+                </p>
+            </div>
+
+            <!-- Interactive Pitch Timeline Tabs -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Segment 1 -->
+                <div class="bg-white/10 border border-white/15 rounded-3xl p-6 backdrop-blur-sm flex flex-col justify-between">
+                    <div>
+                        <div class="inline-block font-mono text-xs font-bold bg-red-500/25 text-red-200 border border-red-400/30 px-3 py-1 rounded-lg mb-4">
+                            Minutul 0:00 – 0:45
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-2">
+                            1. Problema (Cârligul)
+                        </h3>
+                        <p class="text-sm text-emerald-100/90 leading-relaxed">
+                            Exemplificarea risipei energetice în Moldova: peste <strong>40%</strong> din energie merge în sectorul rezidențial, iar blocurile vechi pierd <strong>30–50%</strong> din căldură direct prin pereți neizolați și geamuri vechi.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-white/10 text-xs text-orange-300 font-semibold flex items-center gap-1.5">
+                        <i data-lucide="camera" class="w-4 h-4"></i> Cadre locale: blocuri vechi &amp; facturi
+                    </div>
+                </div>
+
+                <!-- Segment 2 -->
+                <div class="bg-white/10 border border-white/15 rounded-3xl p-6 backdrop-blur-sm flex flex-col justify-between">
+                    <div>
+                        <div class="inline-block font-mono text-xs font-bold bg-orange-500/25 text-orange-200 border border-orange-400/30 px-3 py-1 rounded-lg mb-4">
+                            Minutul 0:45 – 1:45
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-2">
+                            2. Soluția &amp; Tehnologia
+                        </h3>
+                        <p class="text-sm text-emerald-100/90 leading-relaxed">
+                            Prezentarea <strong>TermoScan MD</strong>: scanarea cu cameră termică FLIR și dronă + demonstrarea platformei digitale unde utilizatorul vede harta termică și simulatorul ROI (calculatorul de amortizare).
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-white/10 text-xs text-orange-300 font-semibold flex items-center gap-1.5">
+                        <i data-lucide="monitor" class="w-4 h-4"></i> Demo live: Hartă FLIR + Simulator
+                    </div>
+                </div>
+
+                <!-- Segment 3 -->
+                <div class="bg-white/10 border border-white/15 rounded-3xl p-6 backdrop-blur-sm flex flex-col justify-between">
+                    <div>
+                        <div class="inline-block font-mono text-xs font-bold bg-cyan-500/25 text-cyan-200 border border-cyan-400/30 px-3 py-1 rounded-lg mb-4">
+                            Minutul 1:45 – 2:30
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-2">
+                            3. Modelul de Afaceri
+                        </h3>
+                        <p class="text-sm text-emerald-100/90 leading-relaxed">
+                            Cum se câștigă banii (pachete fixate în MDL + comisioane de la furnizori). Cum își recuperează locatarul banii: investiția în audit se amortizează din <strong>prima iarnă</strong> prin scăderea facturii cu 20–30%.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-white/10 text-xs text-cyan-300 font-semibold flex items-center gap-1.5">
+                        <i data-lucide="coins" class="w-4 h-4"></i> Formula ROI client &amp; firmă
+                    </div>
+                </div>
+
+                <!-- Segment 4 -->
+                <div class="bg-white/10 border border-white/15 rounded-3xl p-6 backdrop-blur-sm flex flex-col justify-between">
+                    <div>
+                        <div class="inline-block font-mono text-xs font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/30 px-3 py-1 rounded-lg mb-4">
+                            Minutul 2:30 – 3:00
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-2">
+                            4. Echipa &amp; Impactul
+                        </h3>
+                        <p class="text-sm text-emerald-100/90 leading-relaxed">
+                            Prezentarea membrilor echipei și rolurile fiecăruia (<strong>Dezvoltare Tehnică, Analiză Financiară, Vânzări</strong>). Apelul la acțiune pentru o Moldovă mai eficientă și independentă energetic.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-white/10 text-xs text-emerald-300 font-semibold flex items-center gap-1.5">
+                        <i data-lucide="users" class="w-4 h-4"></i> Echipa TermoScan MD
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-emeraldDeep-950 text-emerald-200/80 py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-orange-400">
+                    <i data-lucide="scan-line" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-lg text-white">TermoScan <span class="text-orange-400">MD</span></span>
+                    <p class="text-xs text-emerald-200/60">Audit Termic Inteligent &amp; Eficiență Energetică • Republica Moldova</p>
+                </div>
+            </div>
+
+            <div class="text-xs text-center md:text-right space-y-1">
+                <p>Proiect dezvoltat pentru eficientizarea consumului energetic rezidențial și public în Moldova.</p>
+                <p class="text-emerald-200/50">© 2026 TermoScan MD. Toate drepturile rezervate.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOOKING / AUDIT REQUEST MODAL ==================== -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-[fadeIn_0.2s_ease-out]">
+            <button onclick="closeBookingModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600" aria-label="Închide">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div id="bookingFormContainer">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-50 px-3 py-1 rounded-full mb-2">
+                    Programare Audit Termic
+                </span>
+                <h3 class="font-display font-extrabold text-2xl text-emeraldDeep-950">Solicită o Scanare Termică</h3>
+                <p class="text-sm text-slate-600 mt-1 mb-5">
+                    Un inginer termograf TermoScan MD te va contacta pentru stabilirea orei optime de scanare (diferență termică ideală).
+                </p>
+
+                <form onsubmit="submitBookingForm(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Pachet Selectat</label>
+                        <input type="text" id="selectedPackageInput" readonly class="w-full bg-emeraldDeep-50 border border-emeraldDeep-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-emeraldDeep-900">
+                    </div>
+
+                    <div>
+                        <label for="clientName" class="block text-xs font-bold text-slate-700 uppercase mb-1">Nume și Prenume / Asociație</label>
+                        <input type="text" id="clientName" required placeholder="Ex: Ion Rusu / ACC nr. 45" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emeraldDeep-800">
+                    </div>
+
+                    <div>
+                        <label for="clientPhone" class="block text-xs font-bold text-slate-700 uppercase mb-1">Telefon de contact (Moldova)</label>
+                        <input type="tel" id="clientPhone" required placeholder="Ex: 069 123 456" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emeraldDeep-800">
+                    </div>
+
+                    <div>
+                        <label for="clientCity" class="block text-xs font-bold text-slate-700 uppercase mb-1">Localitate / Sector</label>
+                        <input type="text" id="clientCity" required placeholder="Ex: Chișinău, Bălți, Florești, Orhei..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emeraldDeep-800">
+                    </div>
+
+                    <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-orange-500/25 transition-colors text-sm">
+                        Trimite Solicitarea de Audit
+                    </button>
+                </form>
+            </div>
+
+            <!-- Confirmation Message Box (No alert()) -->
+            <div id="bookingSuccessContainer" class="hidden text-center py-6 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-emeraldDeep-100 text-emeraldDeep-700 flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                </div>
+                <h4 class="font-display font-extrabold text-2xl text-emeraldDeep-950">Solicitare Înregistrată!</h4>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Mulțumim! Echipa <strong>TermoScan MD</strong> a primit cererea ta pentru <span id="confirmedPkgText" class="font-semibold text-emeraldDeep-900"></span> și te va contacta telefonic în cel mai scurt timp.
+                </p>
+                <button onclick="closeBookingModal()" class="w-full bg-emeraldDeep-900 text-white font-bold py-3 rounded-xl text-sm">
+                    Înapoi la platformă
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // ==================== INTERACTIVE THERMAL MAP LOGIC ====================
+        let currentThermalMode = 'before';
+        let currentHotspotKey = 'roof';
+
+        const hotspotData = {
+            roof: {
+                before: {
+                    badge: 'Pierdere: 35% din căldură',
+                    badgeClass: 'bg-red-100 text-red-700',
+                    title: '1. Acoperiș și Mansardă Neizolată',
+                    desc: 'Căldura se ridică natural spre tavan. Scanarea cu drona termică arată o diferență de +14.2°C față de exterior pe toată suprafața acoperișului, indicând lipsa stratului de vată bazaltică.',
+                    temp: '+16.4°C (Critic)',
+                    tempClass: 'text-red-600',
+                    fix: 'Izolare vată minerală 20 cm',
+                    partner: 'EcoIzolări Moldova SRL'
+                },
+                after: {
+                    badge: 'Optimizat: Pierdere redusă cu 88%',
+                    badgeClass: 'bg-emeraldDeep-100 text-emeraldDeep-800',
+                    title: '1. Acoperiș Izolat Termic (După Lucrare)',
+                    desc: 'După aplicarea stratului de vată bazaltică de 20 cm și barierei de vapori, camera termică confirmă o suprafață uniformă, rece la exterior, păstrând căldura în mansardă.',
+                    temp: '-3.1°C (Optim)',
+                    tempClass: 'text-emeraldDeep-700',
+                    fix: 'Lucrare finalizată & verificată FLIR',
+                    partner: 'Certificat TermoScan MD'
+                }
+            },
+            windows: {
+                before: {
+                    badge: 'Pierdere: 28% din căldură',
+                    badgeClass: 'bg-orange-100 text-orange-800',
+                    title: '2. Geamuri Vechi și Scurgeri prin Tâmplărie',
+                    desc: 'Garniturile uzate și profilul cu o singură cameră permit infiltrații masive de aer rece. Conturul ferestrei apare în roșu aprins pe spectrul FLIR.',
+                    temp: '+18.1°C (Pierdere activă)',
+                    tempClass: 'text-red-600',
+                    fix: 'Geam termopan Low-E (3 sticle)',
+                    partner: 'Termopan Prim Chișinău'
+                },
+                after: {
+                    badge: 'Optimizat: Etanșare 100%',
+                    badgeClass: 'bg-emeraldDeep-100 text-emeraldDeep-800',
+                    title: '2. Tâmplărie Tripan Low-E (După Lucrare)',
+                    desc: 'Montajul cu bandă precomprimată și geam tripan elimină curenții de aer rece și crește confortul termic lângă ferestre.',
+                    temp: '-1.8°C (Optim)',
+                    tempClass: 'text-emeraldDeep-700',
+                    fix: 'Lucrare finalizată & verificată FLIR',
+                    partner: 'Certificat TermoScan MD'
+                }
+            },
+            walls: {
+                before: {
+                    badge: 'Pierdere: 25% din căldură',
+                    badgeClass: 'bg-amber-100 text-amber-800',
+                    title: '3. Pereți Exteriori Neizolați (Panouri / Cotileț)',
+                    desc: 'Îmbinările dintre panourile blocurilor vechi creează punți termice continue, favorizând condensul și mucegaiul la interior.',
+                    temp: '+11.5°C (Pierdere ridicată)',
+                    tempClass: 'text-orange-600',
+                    fix: 'Termosistem fațadă 10–15 cm',
+                    partner: 'Fațade Durabile MD'
+                },
+                after: {
+                    badge: 'Optimizat: Izolație continuă',
+                    badgeClass: 'bg-emeraldDeep-100 text-emeraldDeep-800',
+                    title: '3. Fațadă Termoizolată (După Lucrare)',
+                    desc: 'Anveloparea exterioară elimină punțile termice dintre etaje și stabilizează temperatura pereților interiori.',
+                    temp: '-3.8°C (Optim)',
+                    tempClass: 'text-emeraldDeep-700',
+                    fix: 'Lucrare finalizată & verificată FLIR',
+                    partner: 'Certificat TermoScan MD'
+                }
+            },
+            balcony: {
+                before: {
+                    badge: 'Punte Termică Majoră (12%)',
+                    badgeClass: 'bg-red-100 text-red-700',
+                    title: '4. Placa de Balcon (Punte Termică Structurală)',
+                    desc: 'Placa de beton a balconului acționează ca un radiator spre exterior, extrăgând căldura direct din planșeul camerei alăturate.',
+                    temp: '+15.9°C (Critic)',
+                    tempClass: 'text-red-600',
+                    fix: 'Anvelopare placă & închidere balon',
+                    partner: 'Meșter Verificat #12'
+                },
+                after: {
+                    badge: 'Optimizat: Punte întreruptă',
+                    badgeClass: 'bg-emeraldDeep-100 text-emeraldDeep-800',
+                    title: '4. Balcon Izolat Termic (După Lucrare)',
+                    desc: 'Izolarea perimetrală a plăcii de balcon a oprit transferul termic spre exterior.',
+                    temp: '-2.5°C (Optim)',
+                    tempClass: 'text-emeraldDeep-700',
+                    fix: 'Lucrare finalizată & verificată FLIR',
+                    partner: 'Certificat TermoScan MD'
+                }
+            }
+        };
+
+        function setThermalMode(mode) {
+            currentThermalMode = mode;
+            const btnBefore = document.getElementById('btnThermalBefore');
+            const btnAfter = document.getElementById('btnThermalAfter');
+            const statusBadge = document.getElementById('scanStatusBadge');
+
+            // SVG Elements
+            const svgRoof = document.getElementById('svgRoof');
+            const svgWall = document.getElementById('svgWall');
+            const svgBalcony = document.getElementById('svgBalcony');
+            const svgWin1 = document.getElementById('svgWin1');
+            const svgWin2 = document.getElementById('svgWin2');
+            const svgWin3 = document.getElementById('svgWin3');
+            const svgDoor = document.getElementById('svgDoor');
+
+            if (mode === 'before') {
+                btnBefore.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-orange-500 text-white shadow transition-all';
+                btnAfter.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 hover:text-white transition-all';
+                statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/20 text-red-300 border border-red-500/30 font-medium';
+                statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-red-400"></span> Status: Pierderi termice majore detectate';
+
+                svgRoof.setAttribute('fill', 'url(#roofBefore)');
+                svgWall.setAttribute('fill', 'url(#wallBefore)');
+                svgBalcony.setAttribute('fill', '#ef4444');
+                svgWin1.setAttribute('fill', '#ef4444');
+                svgWin2.setAttribute('fill', '#f97316');
+                svgWin3.setAttribute('fill', '#ef4444');
+                svgDoor.setAttribute('fill', '#ea580c');
+            } else {
+                btnAfter.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-600 text-white shadow transition-all';
+                btnBefore.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 hover:text-white transition-all';
+                statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-medium';
+                statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Status: Clădire izolată (-28% consum energie)';
+
+                svgRoof.setAttribute('fill', 'url(#roofAfter)');
+                svgWall.setAttribute('fill', 'url(#wallAfter)');
+                svgBalcony.setAttribute('fill', '#0284c7');
+                svgWin1.setAttribute('fill', '#0369a1');
+                svgWin2.setAttribute('fill', '#0284c7');
+                svgWin3.setAttribute('fill', '#0369a1');
+                svgDoor.setAttribute('fill', '#0f766e');
+            }
+
+            selectHotspot(currentHotspotKey);
+        }
+
+        function selectHotspot(key) {
+            currentHotspotKey = key;
+            const info = hotspotData[key][currentThermalMode];
+
+            const badge = document.getElementById('hotspotBadge');
+            badge.textContent = info.badge;
+            badge.className = `px-2.5 py-1 rounded-lg text-xs font-bold ${info.badgeClass}`;
+
+            document.getElementById('hotspotTitle').textContent = info.title;
+            document.getElementById('hotspotDesc').textContent = info.desc;
+
+            const tempEl = document.getElementById('hotspotTemp');
+            tempEl.textContent = info.temp;
+            tempEl.className = `font-mono font-bold ${info.tempClass}`;
+
+            document.getElementById('hotspotFix').textContent = info.fix;
+            document.getElementById('hotspotPartner').textContent = info.partner;
+        }
+
+        // ==================== INTERACTIVE ROI CALCULATOR LOGIC ====================
+        let selectedBuilding = 'apartament';
+
+        const buildingMultipliers = {
+            apartament: 1.0,
+            casa: 1.85,
+            bloc: 5.5
+        };
+
+        const workConfigurations = {
+            windows: {
+                baseCost: 14500,
+                savingsRate: 0.20,
+                partnerText: '4 producători locali de geamuri termopan Low-E verificați.'
+            },
+            walls: {
+                baseCost: 21000,
+                savingsRate: 0.25,
+                partnerText: '3 echipe certificate de izolare fațade disponibile în zona ta.'
+            },
+            roof: {
+                baseCost: 19500,
+                savingsRate: 0.24,
+                partnerText: '2 furnizori de vată bazaltică și echipe de montaj acoperișuri.'
+            },
+            full: {
+                baseCost: 38000,
+                savingsRate: 0.30,
+                partnerText: 'Pachet complet la cheie cu garanție TermoScan MD & eligibilitate FEERM.'
+            }
+        };
+
+        function setBuildingType(type) {
+            selectedBuilding = type;
+            document.querySelectorAll('.bld-btn').forEach(btn => {
+                btn.className = 'bld-btn py-3 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-emeraldDeep-700 text-xs sm:text-sm font-semibold transition-all';
+            });
+            const activeBtn = document.getElementById(`bld-${type}`);
+            activeBtn.className = 'bld-btn py-3 px-3 rounded-xl border-2 border-emeraldDeep-900 bg-emeraldDeep-900 text-white text-xs sm:text-sm font-bold transition-all';
+
+            // Adjust default bill slightly for convenience when switching building scale
+            const slider = document.getElementById('monthlyBillSlider');
+            if (type === 'apartament' && Number(slider.value) > 7000) slider.value = 3200;
+            if (type === 'casa' && Number(slider.value) < 4000) slider.value = 5500;
+            if (type === 'bloc' && Number(slider.value) < 12000) slider.value = 18000;
+
+            calculateROI();
+        }
+
+        function formatMDL(num) {
+            return Math.round(num).toLocaleString('en-US');
+        }
+
+        function calculateROI() {
+            const monthlyBill = Number(document.getElementById('monthlyBillSlider').value);
+            const months = Number(document.getElementById('heatingMonthsSlider').value);
+            const workKey = document.getElementById('workTypeSelect').value;
+            const hasGrant = document.getElementById('grantToggle').checked;
+
+            document.getElementById('monthlyBillDisplay').textContent = formatMDL(monthlyBill);
+            document.getElementById('heatingMonthsDisplay').textContent = months;
+
+            const work = workConfigurations[workKey];
+            const bldMult = buildingMultipliers[selectedBuilding];
+
+            // Annual heating spend & estimated savings
+            const annualHeatingBill = monthlyBill * months;
+            const annualSavings = annualHeatingBill * work.savingsRate;
+
+            // Gross estimated cost scaled by building type
+            const grossCost = work.baseCost * bldMult;
+
+            // Casa Verde (FEERM): up to 50% grant, capped at 200,000 MDL
+            let grantAmount = 0;
+            if (hasGrant) {
+                grantAmount = Math.min(grossCost * 0.5, 200000);
+            }
+
+            const netInvestment = Math.max(grossCost - grantAmount, 1000);
+            // Formula: Termen de recuperare (ani) = Investiția ÷ Economia anuală
+            const paybackYears = netInvestment / annualSavings;
+            const tenYearSavings = (annualSavings * 10) - netInvestment;
+
+            // Update UI
+            document.getElementById('savingsPercentBadge').textContent = `-${Math.round(work.savingsRate * 100)}% Factură`;
+            document.getElementById('annualSavingsResult').textContent = formatMDL(annualSavings);
+            document.getElementById('paybackYearsResult').textContent = paybackYears.toFixed(1);
+            document.getElementById('grossCostResult').textContent = formatMDL(grossCost);
+            document.getElementById('netInvestmentResult').textContent = formatMDL(netInvestment);
+            document.getElementById('tenYearSavingsResult').textContent = formatMDL(Math.max(tenYearSavings, annualSavings * 10));
+            document.getElementById('recommendedPartnerText').textContent = work.partnerText;
+
+            const grantRow = document.getElementById('grantRow');
+            if (hasGrant) {
+                grantRow.classList.remove('hidden');
+                grantRow.classList.add('flex');
+                document.getElementById('grantAmountResult').textContent = formatMDL(grantAmount);
+            } else {
+                grantRow.classList.add('hidden');
+                grantRow.classList.remove('flex');
+            }
+        }
+
+        // Initialize ROI calculator on page load
+        calculateROI();
+
+        // ==================== TENANT BILL CALCULATOR (ANRE OCT 2026) ====================
+        function calculateTenantBill() {
+            const tariff = Number(document.getElementById('tenantProviderSelect').value); // 3277 or 3374 MDL/Gcal
+            const area = Number(document.getElementById('tenantAreaSlider').value);
+
+            document.getElementById('tenantAreaDisplay').textContent = area;
+
+            // Average consumption in uninsulated Moldovan apartment: ~0.015 Gcal / m2 / month
+            const monthlyGcal = area * 0.015;
+            const currentMonthlyBill = monthlyGcal * tariff;
+            const postAuditBill = currentMonthlyBill * 0.72; // 28% average savings after audit-guided renovation
+            const monthlySavings = currentMonthlyBill - postAuditBill;
+
+            document.getElementById('tenantCurrentBill').textContent = formatMDL(currentMonthlyBill);
+            document.getElementById('tenantNewBill').textContent = formatMDL(postAuditBill);
+            document.getElementById('tenantMonthlySave').textContent = formatMDL(monthlySavings);
+        }
+
+        // ==================== BUSINESS REVENUE, OPEX & CAPEX PAYBACK CALCULATOR ====================
+        function calculateBusinessFinances() {
+            const aptCount = Number(document.getElementById('bizAptSlider').value);
+            const houseCount = Number(document.getElementById('bizHouseSlider').value);
+            const blockCount = Number(document.getElementById('bizBlockSlider').value);
+
+            const aptRev = aptCount * 1200;
+            const houseRev = houseCount * 2800;
+            const blockRev = blockCount * 5500;
+
+            document.getElementById('bizAptCount').textContent = aptCount;
+            document.getElementById('bizAptRev').textContent = formatMDL(aptRev);
+
+            document.getElementById('bizHouseCount').textContent = houseCount;
+            document.getElementById('bizHouseRev').textContent = formatMDL(houseRev);
+
+            document.getElementById('bizBlockCount').textContent = blockCount;
+            document.getElementById('bizBlockRev').textContent = formatMDL(blockRev);
+
+            const totalAuditRev = aptRev + houseRev + blockRev;
+
+            // Estimated affiliate commission (10% from local insulation/window partners on ~35% conversion rate)
+            const estimatedClientWorksValue = (aptCount * 14500 * 0.35) + (houseCount * 32000 * 0.40) + (blockCount * 95000 * 0.50);
+            const affiliateRev = estimatedClientWorksValue * 0.10;
+
+            const totalGrossRev = totalAuditRev + affiliateRev;
+            const monthlyOpex = 26500; // Salaries + transport + marketing + servers
+            const capex = 62500; // FLIR camera + thermal drone + IoT sensors + platform
+
+            const netProfit = totalGrossRev - monthlyOpex;
+
+            document.getElementById('bizAuditRevenue').textContent = formatMDL(totalAuditRev);
+            document.getElementById('bizAffiliateRevenue').textContent = formatMDL(affiliateRev);
+            document.getElementById('bizTotalRevenue').textContent = formatMDL(totalGrossRev);
+            document.getElementById('bizNetProfit').textContent = formatMDL(netProfit);
+
+            const paybackEl = document.getElementById('bizPaybackMonths');
+            if (netProfit > 0) {
+                const months = capex / netProfit;
+                paybackEl.textContent = months.toFixed(1);
+            } else {
+                paybackEl.textContent = 'N/A';
+            }
+        }
+
+        // Initialize Tenant & Business calculators on load
+        calculateTenantBill();
+        calculateBusinessFinances();
+
+        // ==================== BOOKING MODAL LOGIC ====================
+        function openBookingModal(packageName) {
+            document.getElementById('selectedPackageInput').value = packageName;
+            document.getElementById('bookingFormContainer').classList.remove('hidden');
+            document.getElementById('bookingSuccessContainer').classList.add('hidden');
+            const modal = document.getElementById('bookingModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitBookingForm(e) {
+            e.preventDefault();
+            const pkg = document.getElementById('selectedPackageInput').value;
+            document.getElementById('confirmedPkgText').textContent = pkg;
+            document.getElementById('bookingFormContainer').classList.add('hidden');
+            document.getElementById('bookingSuccessContainer').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
